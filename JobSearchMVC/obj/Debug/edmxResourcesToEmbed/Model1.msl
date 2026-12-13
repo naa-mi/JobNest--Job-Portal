@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="JobSearchMVCModelStoreContainer" CdmEntityContainer="JobSearchMVCEntities">
+    <FunctionImportMapping FunctionImportName="user_insert" FunctionName="JobSearchMVCModel.Store.user_insert" />
+    <FunctionImportMapping FunctionImportName="maxidlogin" FunctionName="JobSearchMVCModel.Store.maxidlogin" />
+    <EntitySetMapping Name="applications">
+      <EntityTypeMapping TypeName="JobSearchMVCModel.application">
+        <MappingFragment StoreEntitySet="application">
+          <ScalarProperty Name="appstatus" ColumnName="appstatus" />
+          <ScalarProperty Name="resume" ColumnName="resume" />
+          <ScalarProperty Name="applieddate" ColumnName="applieddate" />
+          <ScalarProperty Name="jid" ColumnName="jid" />
+          <ScalarProperty Name="can_id" ColumnName="can_id" />
+          <ScalarProperty Name="aid" ColumnName="aid" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="candidates">
+      <EntityTypeMapping TypeName="JobSearchMVCModel.candidate">
+        <MappingFragment StoreEntitySet="candidate">
+          <ScalarProperty Name="resume" ColumnName="resume" />
+          <ScalarProperty Name="qualification" ColumnName="qualification" />
+          <ScalarProperty Name="skills" ColumnName="skills" />
+          <ScalarProperty Name="experience" ColumnName="experience" />
+          <ScalarProperty Name="address" ColumnName="address" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+          <ScalarProperty Name="age" ColumnName="age" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="can_id" ColumnName="can_id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="companies">
+      <EntityTypeMapping TypeName="JobSearchMVCModel.company">
+        <MappingFragment StoreEntitySet="company">
+          <ScalarProperty Name="caddress" ColumnName="caddress" />
+          <ScalarProperty Name="cemail" ColumnName="cemail" />
+          <ScalarProperty Name="website" ColumnName="website" />
+          <ScalarProperty Name="cname" ColumnName="cname" />
+          <ScalarProperty Name="cid" ColumnName="cid" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="jobs">
+      <EntityTypeMapping TypeName="JobSearchMVCModel.job">
+        <MappingFragment StoreEntitySet="job">
+          <ScalarProperty Name="lastdate" ColumnName="lastdate" />
+          <ScalarProperty Name="location" ColumnName="location" />
+          <ScalarProperty Name="requirements" ColumnName="requirements" />
+          <ScalarProperty Name="skills" ColumnName="skills" />
+          <ScalarProperty Name="experience" ColumnName="experience" />
+          <ScalarProperty Name="salary" ColumnName="salary" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="title" ColumnName="title" />
+          <ScalarProperty Name="cid" ColumnName="cid" />
+          <ScalarProperty Name="jid" ColumnName="jid" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="usertbs">
+      <EntityTypeMapping TypeName="JobSearchMVCModel.usertb">
+        <MappingFragment StoreEntitySet="usertb">
+          <ScalarProperty Name="role" ColumnName="role" />
+          <ScalarProperty Name="password" ColumnName="password" />
+          <ScalarProperty Name="username" ColumnName="username" />
+          <ScalarProperty Name="user_id" ColumnName="user_id" />
+          <ScalarProperty Name="log_id" ColumnName="log_id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="application_insert" FunctionName="JobSearchMVCModel.Store.application_insert" />
+    <FunctionImportMapping FunctionImportName="candidate_reg" FunctionName="JobSearchMVCModel.Store.candidate_reg" />
+    <FunctionImportMapping FunctionImportName="company_reg" FunctionName="JobSearchMVCModel.Store.company_reg" />
+    <FunctionImportMapping FunctionImportName="job_insert" FunctionName="JobSearchMVCModel.Store.job_insert" />
+    <FunctionImportMapping FunctionImportName="sp_countid" FunctionName="JobSearchMVCModel.Store.sp_countid" />
+    <FunctionImportMapping FunctionImportName="sp_displayjobs" FunctionName="JobSearchMVCModel.Store.sp_displayjobs">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="JobSearchMVCModel.sp_displayjobs_Result">
+          <ScalarProperty Name="cid" ColumnName="cid" />
+          <ScalarProperty Name="cname" ColumnName="cname" />
+          <ScalarProperty Name="website" ColumnName="website" />
+          <ScalarProperty Name="cemail" ColumnName="cemail" />
+          <ScalarProperty Name="caddress" ColumnName="caddress" />
+          <ScalarProperty Name="jid" ColumnName="jid" />
+          <ScalarProperty Name="title" ColumnName="title" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="location" ColumnName="location" />
+          <ScalarProperty Name="lastdate" ColumnName="lastdate" />
+          <ScalarProperty Name="salary" ColumnName="salary" />
+          <ScalarProperty Name="experience" ColumnName="experience" />
+          <ScalarProperty Name="skills" ColumnName="skills" />
+          <ScalarProperty Name="requirements" ColumnName="requirements" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_jobsearches" FunctionName="JobSearchMVCModel.Store.sp_jobsearches" />
+    <FunctionImportMapping FunctionImportName="sp_logid" FunctionName="JobSearchMVCModel.Store.sp_logid" />
+    <FunctionImportMapping FunctionImportName="sp_logtype" FunctionName="JobSearchMVCModel.Store.sp_logtype" />
+  </EntityContainerMapping>
+</Mapping>

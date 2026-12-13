@@ -1,0 +1,107 @@
+﻿
+@{ ViewBag.Title = "Company Dashboard";
+                Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<style>
+    .company-dashboard {
+        min-height: 85vh;
+        background: #f5f6fc;
+        padding: 55px 30px;
+    }
+
+    .dashboard-container {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .dashboard-welcome {
+        background: #171536;
+        color: white;
+        padding: 45px 40px;
+        border-radius: 14px;
+        margin-bottom: 30px;
+    }
+
+        .dashboard-welcome h2 {
+            font-size: 30px;
+            font-weight: 700;
+            margin: 0 0 12px;
+        }
+
+        .dashboard-welcome p {
+            color: #d1d0e5;
+            font-size: 16px;
+            margin: 0;
+        }
+
+    .dashboard-content {
+        background: white;
+        padding: 35px 40px;
+        border-radius: 14px;
+        box-shadow: 0 4px 20px rgba(23,21,54,0.06);
+    }
+
+        .dashboard-content h3 {
+            color: #292844;
+            font-size: 23px;
+            font-weight: 700;
+            margin: 0 0 10px;
+        }
+
+        .dashboard-content p {
+            color: #77778a;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+    .add-job-btn {
+        display: inline-block;
+        background: #5140c9;
+        color: white !important;
+        padding: 13px 28px;
+        border-radius: 7px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: background 0.2s;
+    }
+
+        .add-job-btn:hover {
+            background: #3e30a7;
+            color: white;
+        }
+
+    @@media (max-width: 600px) {
+        .company-dashboard {
+            padding: 30px 15px;
+        }
+
+        .dashboard-welcome,
+        .dashboard-content {
+            padding: 25px 20px;
+        }
+
+            .dashboard-welcome h2 {
+                font-size: 25px;
+            }
+    }
+</style>
+
+<div class="company-dashboard">
+    <div class="dashboard-container">
+
+        <div class="dashboard-welcome">
+            <h2>Welcome to JobNest</h2>
+            <p>Your company dashboard. Find the right talent for your team.</p>
+        </div>
+
+        <div class="dashboard-content">
+            <h3>Company Dashboard</h3>
+            <p>Manage your job postings and share new opportunities with potential candidates.</p>
+
+            @Html.ActionLink("＋  Post a New Job", "Jobinsert_Pageload", "Jobinsert",
+                     null, new { @class = "add-job-btn" })
+        </div>
+
+    </div>
+</div>

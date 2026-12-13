@@ -1,0 +1,304 @@
+﻿
+@model JobSearchMVC.Models.Jobsearch
+@{
+    ViewBag.Title = "Explore Jobs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .job-page {
+        background: #f5f6fc;
+        padding: 1px 25px;
+        min-height: 100vh;
+    }
+
+    .page-heading {
+        margin-bottom: 25px;
+    }
+
+    .page-heading h2 {
+        color: #171536;
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .page-heading p {
+        color: #77778b;
+        font-size: 15px;
+    }
+
+    .job-layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 25px;
+        align-items: start;
+    }
+
+    /* Search sidebar */
+    .filter-card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(23,21,54,0.06);
+    }
+
+    .filter-card h3 {
+        color: #171536;
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0 0 22px;
+    }
+
+    .filter-group {
+        margin-bottom: 20px;
+    }
+
+    .filter-group label {
+        display: block;
+        color: #33334d;
+        font-weight: 600;
+        margin-bottom: 9px;
+        font-size: 14px;
+    }
+
+    .filter-input {
+        width: 100%;
+        height: 42px;
+        padding: 10px 12px;
+        border: 1px solid #dedee9;
+        border-radius: 7px;
+        outline: none;
+        font-size: 13px;
+        box-sizing: border-box;
+    }
+
+    .filter-input:focus {
+        border-color: #5140c9;
+    }
+
+    .search-btn {
+        width: 100%;
+        background: #5140c9;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        padding: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 5px;
+    }
+
+    .search-btn:hover {
+        background: #3e30a7;
+    }
+
+    /* Job listing section */
+    .results-heading {
+        color: #171536;
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0 0 18px;
+    }
+
+    .job-card {
+        background: white;
+        padding: 23px;
+        border-radius: 12px;
+        margin-bottom: 18px;
+        box-shadow: 0 4px 18px rgba(23,21,54,0.06);
+        border: 1px solid #eeeeF5;
+    }
+
+    .company-name {
+        color: #77778b;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .job-title {
+        color: #171536;
+        font-size: 21px;
+        font-weight: 700;
+        margin: 0 0 13px;
+    }
+
+    .job-description {
+        color: #686879;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 17px;
+    }
+
+    .job-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .detail-item {
+        background: #f3f2fc;
+        color: #5140a5;
+        padding: 7px 11px;
+        border-radius: 6px;
+        font-size: 12px;
+    }
+
+    .job-footer {
+        border-top: 1px solid #eeeeF5;
+        padding-top: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .job-salary {
+        color: #171536;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .job-date {
+        color: #888899;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .apply-link {
+        display: inline-block;
+        background: #5140c9;
+        color: white !important;
+        text-decoration: none !important;
+        padding: 10px 20px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .apply-link:hover {
+        background: #3e30a7;
+    }
+
+    @@media (max-width: 768px) {
+        .job-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .job-page {
+            padding: 20px 12px;
+        }
+    }
+</style>
+
+<div class="job-page">
+
+    <div class="page-heading">
+        <h2>Explore Opportunities</h2>
+        <p>Find opportunities that match your skills and career goals.</p>
+    </div>
+
+    <div class="job-layout">
+
+        <!-- LEFT SEARCH FILTERS -->
+        <div class="filter-card">
+
+            <h3>Search Filters</h3>
+
+            @using (Html.BeginForm("searchjob_click", "JobView", FormMethod.Post))
+            {
+                <div class="filter-group">
+                    <label>Skills</label>
+                    @Html.TextBoxFor(m => m.insertse.skills,
+                        new { @class = "filter-input", placeholder = "e.g. C#, SQL, MVC" })
+                </div>
+
+                <div class="filter-group">
+                    <label>Salary Range</label>
+                    @Html.TextBox("salaryrange", "",
+                        new { @class = "filter-input", placeholder = "20000-40000" })
+                </div>
+
+                <div class="filter-group">
+                    <label>Experience</label>
+                    @Html.TextBoxFor(m => m.insertse.experience,
+                        new { @class = "filter-input", placeholder = "e.g. Fresher" })
+                </div>
+
+                <div class="filter-group">
+                    <label>Location</label>
+                    @Html.TextBoxFor(m => m.insertse.location,
+                        new { @class = "filter-input", placeholder = "e.g. Kochi" })
+                </div>
+
+                <input type="submit" value="Search Jobs" class="search-btn" />
+            }
+
+        </div>
+
+        <!-- RIGHT JOB LISTINGS -->
+        <div class="job-results">
+
+            <h3 class="results-heading">Available Opportunities</h3>
+
+            @foreach (var item in Model.selectjob)
+            {
+                <div class="job-card">
+
+                    <div class="company-name">
+                        @Html.DisplayFor(modelItem => item.cname)
+                    </div>
+
+                    <h3 class="job-title">
+                        @Html.DisplayFor(modelItem => item.title)
+                    </h3>
+
+                    <div class="job-description">
+                        @Html.DisplayFor(modelItem => item.description)
+                    </div>
+
+                    <div class="job-details">
+
+                        <span class="detail-item">
+                            Experience: @Html.DisplayFor(modelItem => item.experience)
+                        </span>
+
+                        <span class="detail-item">
+                            Skills: @Html.DisplayFor(modelItem => item.skills)
+                        </span>
+
+                        <span class="detail-item">
+                            Location: @Html.DisplayFor(modelItem => item.location)
+                        </span>
+
+                    </div>
+
+                    <div class="job-footer">
+
+                        <div>
+                            <div class="job-salary">
+                                ₹@Html.DisplayFor(modelItem => item.salary)
+                            </div>
+
+                            <div class="job-date">
+                                Last Date:
+                                @(item.lastdate.HasValue ? item.lastdate.Value.ToString("MM/dd/yyyy") : "")
+                            </div>
+                        </div>
+
+                        @Html.ActionLink("Apply Now", "Apllication_load",
+                            "AddApplication", new { id = item.jid },
+                            new { @class = "apply-link" })
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

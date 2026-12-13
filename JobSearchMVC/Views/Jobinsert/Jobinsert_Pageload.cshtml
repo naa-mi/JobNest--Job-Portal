@@ -1,0 +1,220 @@
+﻿
+@model JobSearchMVC.Models.Jobinsert
+
+@{ ViewBag.Title = "Add Job";
+                Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<style>
+    .add-job-page {
+        background: #f5f6fc;
+        min-height: 100vh;
+        padding: 15px 20px;
+    }
+
+    .add-job-card {
+        max-width: 950px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 13px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(23,21,54,0.07);
+    }
+
+    .add-job-header {
+        background: #171536;
+        padding: 22px 30px;
+        color: white;
+    }
+
+        .add-job-header h2 {
+            margin: 0 0 5px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .add-job-header p {
+            margin: 0;
+            color: #d1d0e5;
+            font-size: 15px;
+        }
+
+    .add-job-form {
+        padding: 25px 35px;
+    }
+
+    .add-job-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .add-job-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 25px;
+        width: 100%;
+    }
+
+    .add-job-group {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+        .add-job-group label {
+            display: block;
+            color: #292844;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .add-job-group input,
+        .add-job-group textarea {
+            display: block;
+            width: 100%;
+            max-width: none;
+            padding: 9px 12px;
+            border: 1px solid #dedee9;
+            border-radius: 7px;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+            background: white;
+        }
+
+        .add-job-group input {
+            height: 42px;
+        }
+
+        .add-job-group textarea {
+            height: 85px;
+            resize: vertical;
+        }
+
+            .add-job-group input:focus,
+            .add-job-group textarea:focus {
+                border-color: #5140c9;
+            }
+
+    .add-job-btn {
+        display: block;
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #5140c9;
+        color: white;
+        border: none;
+        padding: 13px 28px;
+        border-radius: 7px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        box-sizing: border-box;
+        margin-top:25px;
+    }
+
+
+        .add-job-btn:hover {
+            background: #3e30a7;
+        }
+
+ 
+    .form-message {
+        color: #5140c9;
+        margin-top: 8px;
+    }
+
+    @@media (max-width: 600px) {
+        .add-job-row {
+            grid-template-columns: 1fr;
+        }
+
+        .add-job-form {
+            padding: 20px;
+        }
+
+        .add-job-header {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="add-job-page">
+    <div class="add-job-card">
+
+        <div class="add-job-header">
+            <h2>Post a New Job</h2>
+            <p>Share an opportunity and find the right candidate for your company.</p>
+        </div>
+
+        @using (Html.BeginForm("JobInsert_Click", "Jobinsert", FormMethod.Post))
+        {
+<div class="add-job-form">
+
+    <div class="add-job-fields">
+
+        <div class="add-job-row">
+            <div class="add-job-group">
+                @Html.LabelFor(m => m.title, "Job Title")
+                @Html.TextBoxFor(m => m.title,
+                         new { placeholder = "Enter job title" })
+            </div>
+
+            <div class="add-job-group">
+                @Html.LabelFor(m => m.salary, "Salary")
+                @Html.TextBoxFor(m => m.salary,
+                         new { placeholder = "Enter salary" })
+            </div>
+        </div>
+
+        <div class="add-job-group">
+            @Html.LabelFor(m => m.description, "Description")
+            @Html.TextAreaFor(m => m.description,
+                     new { placeholder = "Describe the job role" })
+        </div>
+
+        <div class="add-job-row">
+            <div class="add-job-group">
+                @Html.LabelFor(m => m.experience, "Experience")
+                @Html.TextBoxFor(m => m.experience,
+                         new { placeholder = "e.g. Fresher" })
+            </div>
+
+            <div class="add-job-group">
+                @Html.LabelFor(m => m.skills, "Skills")
+                @Html.TextBoxFor(m => m.skills,
+                         new { placeholder = "e.g. C#, SQL, MVC" })
+            </div>
+        </div>
+
+        <div class="add-job-group">
+            @Html.LabelFor(m => m.requirements, "Requirements")
+            @Html.TextAreaFor(m => m.requirements,
+                     new { placeholder = "Enter job requirements" })
+        </div>
+
+        <div class="add-job-row">
+            <div class="add-job-group">
+                @Html.LabelFor(m => m.location, "Location")
+                @Html.TextBoxFor(m => m.location,
+                         new { placeholder = "Enter job location" })
+            </div>
+
+            <div class="add-job-group">
+                @Html.LabelFor(m => m.lastdate, "Last Date")
+                @Html.TextBoxFor(m => m.lastdate, "{0:yyyy-MM-dd}",
+                         new { type = "date" })
+            </div>
+        </div>
+
+    </div>
+
+    <div class="form-actions">
+        <input type="submit" value="Post Job" class="add-job-btn" />
+        <p class="form-message">@ViewBag.msg</p>
+    </div>
+
+</div>}
+    </div>
+</div>

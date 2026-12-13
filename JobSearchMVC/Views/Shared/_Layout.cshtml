@@ -1,0 +1,287 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - JobNest</title>
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        body {
+            background-color: #f5f4ff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            padding-top: 75px;
+            color: #252447;
+            margin: 0;
+        }
+
+        /* NAVBAR */
+        .jobnest-navbar {
+            background: linear-gradient(110deg, #171536, #292253);
+            border: none;
+            border-radius: 0;
+            min-height: 76px;
+            box-shadow: 0 4px 18px rgba(20, 15, 65, 0.20);
+        }
+
+            .jobnest-navbar .navbar-header {
+                min-height: 76px;
+            }
+
+            .jobnest-navbar .navbar-brand {
+                color: white !important;
+                font-size: 29px;
+                font-weight: 800;
+                letter-spacing: 0.5px;
+                padding-top: 27px;
+                transition: 0.3s;
+            }
+
+                .jobnest-navbar .navbar-brand:hover {
+                    color: #bbaaff !important;
+                }
+
+            .jobnest-navbar .navbar-nav > li > a {
+                color: #d8d5f5 !important;
+                font-size: 14px;
+                font-weight: 600;
+                padding: 28px 19px;
+                transition: 0.3s;
+            }
+
+                .jobnest-navbar .navbar-nav > li > a:hover,
+                .jobnest-navbar .navbar-nav > li > a:focus {
+                    color: white !important;
+                    background-color: rgba(255,255,255,0.10) !important;
+                }
+
+                /* REGISTER BUTTON */
+                .jobnest-navbar .navbar-nav > li > a.register-btn {
+                    background: #7660db;
+                    color: white !important;
+                    border-radius: 7px;
+                    padding: 11px 25px;
+                    margin-top: 17px;
+                    margin-left: 10px;
+                    font-weight: 700;
+                    box-shadow: 0 3px 10px rgba(118,96,219,0.25);
+                }
+
+                    .jobnest-navbar .navbar-nav > li > a.register-btn:hover {
+                        background: #8b78ed !important;
+                        transform: translateY(-2px);
+                    }
+
+            .jobnest-navbar .navbar-toggle {
+                margin-top: 20px;
+                border-color: #7660db !important;
+            }
+
+                .jobnest-navbar .navbar-toggle:hover,
+                .jobnest-navbar .navbar-toggle:focus {
+                    background-color: #30275e !important;
+                }
+
+            .jobnest-navbar .navbar-collapse {
+                border-color: #39365e;
+            }
+
+        /* PAGE CONTENT */
+        .body-content {
+            padding-top: 30px;
+            min-height: 75vh;
+        }
+
+        /* FOOTER */
+        .site-footer {
+            background: #171536;
+            color: #d8d5f5;
+            margin-top: 55px;
+            padding: 40px 0 18px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 35px;
+            padding-bottom: 28px;
+        }
+
+        .footer-brand {
+            color: white;
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+            .footer-brand span {
+                color: #a995ff;
+            }
+
+        .footer-description {
+            color: #bcb8dc;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 330px;
+        }
+
+        .footer-heading {
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #c6c2e5;
+            font-size: 14px;
+            margin-bottom: 11px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+            .footer-links a:hover {
+                color: white;
+                text-decoration: none;
+                padding-left: 4px;
+            }
+
+        .footer-bottom {
+            border-top: 1px solid #39365e;
+            padding-top: 18px;
+            text-align: center;
+            color: #a9a5ca;
+            font-size: 13px;
+        }
+
+        @@media (max-width: 767px) {
+            .jobnest-navbar .navbar-nav > li > a {
+                padding: 12px 15px;
+            }
+
+                .jobnest-navbar .navbar-nav > li > a.register-btn {
+                    display: inline-block;
+                    margin: 8px 15px;
+                }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .site-footer {
+                padding: 30px 0 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar navbar-inverse navbar-fixed-top jobnest-navbar">
+        <div class="container">
+
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle"
+                        data-toggle="collapse"
+                        data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+
+                @Html.ActionLink("JobNest", "jobview_pageload", "JobView", null, new { @class = "navbar-brand" })
+            </div>
+
+            <div class="navbar-collapse collapse">
+
+                <ul class="nav navbar-nav">
+                    <li>
+                        @Html.ActionLink("Browse Jobs", "jobview_pageload", "JobView")
+                    </li>
+                </ul>
+
+                <ul class="nav navbar-nav navbar-right">
+                    @if (Session["uid"] == null)
+                    {
+        <li>
+            @Html.ActionLink("Login", "Login_Pageload", "Login")
+        </li>
+                        <li>
+                            @Html.ActionLink("Register", "Index", "Registration", null, new { @class = "register-btn" })
+                        </li> }
+                                    else
+                                    {
+                        <li>
+                            @Html.ActionLink("Logout", "Logout", "Login")
+                        </li>}
+                </ul>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE CONTENT -->
+    <div class="container body-content">
+        @RenderBody()
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div>
+                    <div class="footer-brand">
+                        Job<span>Nest</span>
+                    </div>
+
+                    <p class="footer-description">
+                        Discover opportunities, connect with employers
+                        and take the next step in your career.
+                        Your next opportunity starts here.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Explore</h4>
+
+                    <div class="footer-links">
+                        @Html.ActionLink("Browse Jobs", "jobview_pageload", "JobView")
+                        @Html.ActionLink("Login", "Login_Pageload", "Login")
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Get Started</h4>
+
+                    <div class="footer-links">
+                        @Html.ActionLink("Candidate Registration", "CandidateInsert_Pageload", "CandidateInsert")
+                        @Html.ActionLink("Company Registration", "CompanyInsert_Pageload", "CompanyInsert")
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; @DateTime.Now.Year JobNest. All rights reserved.
+                    Find your next opportunity.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>

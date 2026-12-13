@@ -1,0 +1,145 @@
+﻿
+@{ ViewBag.Title = "Create Account";
+                Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<style>
+    .registration-container {
+        max-width: 850px;
+        margin: 60px auto;
+        text-align: center;
+    }
+
+        .registration-container h2 {
+            color: #171536;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+    .registration-subtitle {
+        color: #77738d;
+        margin-bottom: 40px;
+        font-size: 16px;
+    }
+
+    .registration-cards {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .registration-card {
+        background: white;
+        width: 50%;
+        padding: 40px 25px;
+        border-radius: 15px;
+        box-shadow: 0 6px 22px rgba(35, 25, 90, 0.09);
+        transition: 0.3s;
+    }
+
+        .registration-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 28px rgba(35, 25, 90, 0.15);
+        }
+
+    .registration-icon {
+        font-size: 42px;
+        margin-bottom: 20px;
+    }
+
+    .registration-card h3 {
+        color: #171536;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .registration-card p {
+        color: #77738d;
+        min-height: 45px;
+        margin-bottom: 25px;
+    }
+
+    .register-btn {
+        display: inline-block;
+        background: #5141a5;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .register-btn:hover {
+            background: #392c83;
+            color: white;
+            text-decoration: none;
+        }
+
+    .login-text {
+        margin-top: 35px;
+        color: #77738d;
+    }
+
+        .login-text a {
+            color: #5141a5;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+    @@media (max-width: 650px) {
+        .registration-cards {
+            flex-direction: column;
+        }
+
+        .registration-card {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="registration-container">
+
+    <h2>Create Your Account</h2>
+    <p class="registration-subtitle">
+        Select your account type to get started with JobNest.
+    </p>
+
+    <div class="registration-cards">
+
+        <div class="registration-card">
+            <div class="registration-icon">👤</div>
+            <h3>Candidate</h3>
+            <p>Looking for job opportunities? Create your candidate account.</p>
+
+            @Html.ActionLink(
+                     "Register as Candidate",
+                     "CandidateInsert_Pageload",
+                     "CandidateInsert",
+                     null,
+                     new { @class = "register-btn" }
+                 )
+        </div>
+
+        <div class="registration-card">
+            <div class="registration-icon">🏢</div>
+            <h3>Company</h3>
+            <p>Looking to hire talented people? Create your company account.</p>
+
+            @Html.ActionLink(
+                     "Register as Company",
+                     "CompanyInsert_Pageload",
+                     "CompanyInsert",
+                     null,
+                     new { @class = "register-btn" }
+                 )
+        </div>
+
+    </div>
+
+    <p class="login-text">
+        Already have an account?
+        @Html.ActionLink("Login", "Login_Pageload", "Login")
+    </p>
+
+</div>
+```

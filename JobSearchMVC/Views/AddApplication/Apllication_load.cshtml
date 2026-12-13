@@ -1,0 +1,246 @@
+﻿
+@model JobSearchMVC.Models.Application
+
+@{
+   // ViewBag.Title = "Apply for Job";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .apply-page {
+        background: #f5f6fc;
+        min-height: 100vh;
+        padding: 35px 20px;
+    }
+
+    .apply-container {
+        max-width: 950px;
+        margin: 0 auto;
+    }
+
+    .apply-header {
+        background: #171536;
+        color: white;
+        padding: 28px 35px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+    }
+
+    .apply-header h2 {
+        font-size: 26px;
+        font-weight: 700;
+        margin: 0 0 7px;
+    }
+
+    .apply-header p {
+        color: #d1d0e5;
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .job-details-card,
+    .application-card {
+        background: white;
+        padding: 30px 35px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(23,21,54,0.06);
+        margin-bottom: 22px;
+    }
+
+    .card-heading {
+        color: #292844;
+        font-size: 21px;
+        font-weight: 700;
+        margin: 0 0 22px;
+    }
+
+    .job-details-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .job-details-table tr {
+        border-bottom: 1px solid #eeeeF4;
+    }
+
+    .job-details-table tr:last-child {
+        border-bottom: none;
+    }
+
+    .job-details-table th {
+        width: 180px;
+        padding: 15px 12px 15px 0;
+        text-align: left;
+        color: #5140c9;
+        font-size: 14px;
+        font-weight: 600;
+        vertical-align: top;
+    }
+
+    .job-details-table td {
+        padding: 15px 0;
+        color: #45445a;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .resume-section {
+        background: #f8f8fd;
+        border: 1px solid #e7e6f2;
+        border-radius: 9px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .resume-section p {
+        color: #292844;
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0 0 12px;
+    }
+
+    .resume-link {
+        color: #5140c9;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .resume-link:hover {
+        text-decoration: underline;
+    }
+
+    .resume-upload {
+        width: 100%;
+        padding: 12px;
+        border: 1px dashed #b9b5df;
+        border-radius: 8px;
+        background: white;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    .apply-btn {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        background: #5140c9;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+    .apply-btn:hover {
+        background: #3e30a7;
+    }
+
+    .apply-message {
+        color: #5140c9;
+        font-size: 14px;
+        margin-top: 12px;
+    }
+
+    @@media (max-width: 600px) {
+        .apply-page {
+            padding: 20px 12px;
+        }
+
+        .apply-header,
+        .job-details-card,
+        .application-card {
+            padding: 22px 18px;
+        }
+
+        .job-details-table th {
+            width: 110px;
+            font-size: 13px;
+        }
+
+        .job-details-table td {
+            font-size: 13px;
+        }
+    }
+</style>
+
+<div class="apply-page">
+    <div class="apply-container">
+
+        <div class="apply-header">
+            <h2>Apply for a Job</h2>
+            <p>Review the job details and submit your application.</p>
+        </div>
+
+        <div class="job-details-card">
+            <h3 class="card-heading">Job Details</h3>
+
+            <table class="job-details-table">
+                <tr>
+                    <th>Job Title</th>
+                    <td>@ViewBag.title</td>
+                </tr>
+                <tr>
+                    <th>Company</th>
+                    <td>@ViewBag.cname</td>
+                </tr>
+                <tr>
+                    <th>Description</th>
+                    <td>@ViewBag.description</td>
+                </tr>
+                <tr>
+                    <th>Salary</th>
+                    <td>@ViewBag.salary</td>
+                </tr>
+                <tr>
+                    <th>Experience</th>
+                    <td>@ViewBag.experience</td>
+                </tr>
+                <tr>
+                    <th>Skills</th>
+                    <td>@ViewBag.skills</td>
+                </tr>
+                <tr>
+                    <th>Requirements</th>
+                    <td>@ViewBag.requirements</td>
+                </tr>
+                <tr>
+                    <th>Location</th>
+                    <td>@ViewBag.location</td>
+                </tr>
+                <tr>
+                    <th>Last Date</th>
+                    <td>@ViewBag.lastdate</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="application-card">
+            <h3 class="card-heading">Submit Your Application</h3>
+
+            @using (Html.BeginForm("Apply_Click", "AddApplication",
+                FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(m => m.jid)
+
+                <div class="resume-section">
+                    <p>Existing Resume</p>
+                    <a href="@Url.Content(Model.resume)" target="_blank"
+                       class="resume-link">View Saved Resume</a>
+                </div>
+
+                <div class="resume-section">
+                    <p>Upload a New Resume (Optional)</p>
+                    <input type="file" name="file" class="resume-upload" />
+                </div>
+
+                <input type="submit" value="Apply Now" class="apply-btn" />
+
+                <p class="apply-message">@ViewBag.msg</p>
+            }
+        </div>
+
+    </div>
+</div>
