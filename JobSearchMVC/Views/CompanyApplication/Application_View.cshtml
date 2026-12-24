@@ -1,0 +1,105 @@
+﻿@model IEnumerable<JobSearchMVC.sp_company_applications_Result>
+
+@{ ViewBag.Title = "Application_View";
+    Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<style>
+    .application-page {
+        min-height: 85vh;
+        background: #f5f6fc;
+        padding: 50px 30px;
+    }
+
+    .application-container {
+        max-width: 1100px;
+        margin: auto;
+        background: white;
+        padding: 35px;
+        border-radius: 14px;
+        box-shadow: 0 4px 20px rgba(23,21,54,0.06);
+    }
+
+        .application-container h2 {
+            color: #171536;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+    .application-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+    }
+
+        .application-table th {
+            background: #171536;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        .application-table td {
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+            color: #444;
+        }
+
+        .application-table tr:hover {
+            background: #f8f7ff;
+        }
+
+        .application-table a {
+            color: #5140c9;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+    @@media (max-width: 768px) {
+        .application-container {
+            overflow-x: auto;
+            padding: 20px;
+        }
+
+        .application-table {
+            min-width: 750px;
+        }
+    }
+</style>
+
+<div class="application-page">
+    <div class="application-container">
+
+        <h2>Job Applications</h2>
+
+      <table class="application-table">
+    <tr>
+        <th>Candidate Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Job Title</th>
+        <th>Applied Date</th>
+       
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.name</td>
+            <td>@item.email</td>
+            <td>@item.phone</td>
+            <td>@item.title</td>
+            <td>@item.applieddate</td>
+            
+            <td>@item.appstatus</td>
+            <td>
+                @Html.ActionLink("View Candidate", "Application_Details",
+                    new { id = item.aid })
+            </td>
+        </tr>
+    }
+</table>
+    </div>
+</div>

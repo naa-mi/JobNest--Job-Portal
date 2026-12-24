@@ -36,7 +36,8 @@ namespace JobSearchMVC.Controllers
                         Session["uname"] = objcls.uname;
 
                         var logtype = dbobj.sp_logtype(objcls.uname, objcls.password).FirstOrDefault();
-                        if (logtype == "company")
+                    Session["role"] = logtype;
+                    if (logtype == "company")
                         {
                             return RedirectToAction("CompanyHome");
                         }

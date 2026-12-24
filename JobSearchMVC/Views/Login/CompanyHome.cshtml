@@ -39,6 +39,7 @@
         padding: 35px 40px;
         border-radius: 14px;
         box-shadow: 0 4px 20px rgba(23,21,54,0.06);
+        margin-bottom: 25px;
     }
 
         .dashboard-content h3 {
@@ -54,7 +55,8 @@
             margin-bottom: 25px;
         }
 
-    .add-job-btn {
+    .add-job-btn,
+    .view-applications-btn {
         display: inline-block;
         background: #5140c9;
         color: white !important;
@@ -66,7 +68,8 @@
         transition: background 0.2s;
     }
 
-        .add-job-btn:hover {
+        .add-job-btn:hover,
+        .view-applications-btn:hover {
             background: #3e30a7;
             color: white;
         }
@@ -99,8 +102,24 @@
             <h3>Company Dashboard</h3>
             <p>Manage your job postings and share new opportunities with potential candidates.</p>
 
-            @Html.ActionLink("＋  Post a New Job", "Jobinsert_Pageload", "Jobinsert",
-                     null, new { @class = "add-job-btn" })
+            @Html.ActionLink("＋ Post a New Job", "Jobinsert_Pageload", "Jobinsert",
+                          null, new { @class = "add-job-btn" })
+        </div>
+
+        <div class="dashboard-content">
+            <h3>Manage Job Postings</h3>
+            <p>View and edit all the job vacancies posted by your company.</p>
+
+            @Html.ActionLink("View My Jobs", "My_Jobs", "Jobinsert",
+                    null, new { @class = "add-job-btn" })
+        </div>
+
+        <div class="dashboard-content">
+            <h3>Applications</h3>
+            <p>View candidates who have applied for your job postings and manage their applications.</p>
+
+            @Html.ActionLink(" View Applications", "Application_View", "CompanyApplication",
+                          null, new { @class = "view-applications-btn" })
         </div>
 
     </div>

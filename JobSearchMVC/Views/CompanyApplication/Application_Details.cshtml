@@ -1,0 +1,253 @@
+﻿
+@model JobSearchMVC.Models.CompanyApplication
+
+@{
+    ViewBag.Title = "Candidate Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="details-page">
+    <div class="details-container">
+
+        <h2>Candidate Details</h2>
+
+        <div class="details-card">
+
+            <h3>@Model.name</h3>
+
+            <p><strong>Applied For:</strong> @Model.title</p>
+            <p><strong>Email:</strong> @Model.email</p>
+            <p><strong>Phone:</strong> @Model.phone</p>
+            <p><strong>Qualification:</strong> @Model.qualification</p>
+            <p><strong>Experience:</strong> @Model.experience</p>
+            <p><strong>Skills:</strong> @Model.skills</p>
+            <p><strong>Applied Date:</strong> @Model.applieddate.ToShortDateString()</p>
+
+            <p>
+                <strong>Resume:</strong>
+                <button type="button" class="resume-btn" onclick="openResume()">
+                    View Resume
+                </button>
+            </p>
+
+            <!-- Resume Popup -->
+            <div id="resumeModal" class="resume-modal">
+                <div class="resume-content">
+
+                    <div class="resume-header">
+                        <h3>Candidate Resume</h3>
+                        <button type="button" class="close-btn" onclick="closeResume()">
+                            &times;
+                        </button>
+                    </div>
+
+                    <iframe src="@Url.Content(Model.resume)"
+                            width="100%"
+                            height="550px">
+                    </iframe>
+
+                </div>
+            </div>
+
+            <p>
+                <strong>Application Status:</strong>
+                @Model.appstatus
+            </p>
+
+            @if (Model.appstatus == "Pending")
+            {
+                <div class="action-buttons">
+
+                    @using (Html.BeginForm("Update_Status", "CompanyApplication", FormMethod.Post))
+                    {
+                        @Html.Hidden("aid", Model.aid)
+                        @Html.Hidden("appstatus", "Approved")
+                        <button type="submit" class="approve-btn">Approve</button>
+                    }
+
+                    @using (Html.BeginForm("Update_Status", "CompanyApplication", FormMethod.Post))
+                    {
+                        @Html.Hidden("aid", Model.aid)
+                        @Html.Hidden("appstatus", "Rejected")
+                        <button type="submit" class="reject-btn">Reject</button>
+                    }
+
+                </div>
+            }
+
+            @Html.ActionLink("Back to Applications", "Application_View",
+                "CompanyApplication", null, new { @class = "back-btn" })
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .details-page {
+        min-height: 85vh;
+        background: #f5f6fc;
+        padding: 50px 25px;
+    }
+
+    .details-container {
+        max-width: 850px;
+        margin: auto;
+    }
+
+    .details-container h2 {
+        color: #171536;
+        margin-bottom: 25px;
+    }
+
+    .details-card {
+        background: white;
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .details-card h3 {
+        color: #5140c9;
+        margin-bottom: 25px;
+    }
+
+    .details-card p {
+        margin-bottom: 16px;
+        color: #333;
+    }
+
+    .resume-btn {
+        background: #5140c9;
+        color: white;
+        border: none;
+        padding: 9px 18px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 14px;
+    }
+
+    .resume-btn:hover {
+        background: #171536;
+    }
+
+    /* Resume Popup */
+    .resume-modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(23, 21, 54, 0.75);
+    }
+
+    .resume-content {
+        background: white;
+        width: 80%;
+        max-width: 950px;
+        margin: 3% auto;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .resume-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .resume-header h3 {
+        color: #171536;
+        margin: 0;
+    }
+
+    .close-btn {
+        background: #f0effa;
+        color: #171536;
+        border: none;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    .close-btn:hover {
+        background: #5140c9;
+        color: white;
+    }
+
+    /* Approve and Reject */
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin: 25px 0;
+    }
+
+    .approve-btn, .reject-btn {
+        padding: 11px 22px;
+        border: none;
+        border-radius: 6px;
+        color: white;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 14px;
+    }
+
+    .approve-btn {
+        background: #198754;
+    }
+
+    .reject-btn {
+        background: #dc3545;
+    }
+
+    .approve-btn:hover {
+        background: #146c43;
+    }
+
+    .reject-btn:hover {
+        background: #bb2d3b;
+    }
+
+    /* Back Button */
+    .back-btn {
+        display: inline-block;
+        background: #171536;
+        color: white !important;
+        padding: 11px 22px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-family: inherit;
+        font-size: 14px;
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        background: #5140c9;
+        color: white !important;
+        text-decoration: none;
+    }
+</style>
+
+<script>
+    function openResume() {
+        document.getElementById("resumeModal").style.display = "block";
+    }
+
+    function closeResume() {
+        document.getElementById("resumeModal").style.display = "none";
+    }
+
+    window.onclick = function (event) {
+        var modal = document.getElementById("resumeModal");
+
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>

@@ -1,5 +1,5 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
+
 <html>
 <head>
     <meta charset="utf-8" />
@@ -75,19 +75,42 @@
                         transform: translateY(-2px);
                     }
 
-            .jobnest-navbar .navbar-toggle {
-                margin-top: 20px;
-                border-color: #7660db !important;
-            }
-
-                .jobnest-navbar .navbar-toggle:hover,
-                .jobnest-navbar .navbar-toggle:focus {
-                    background-color: #30275e !important;
+                /* OUTLINE NOTIFICATION BELL */
+                .jobnest-navbar .navbar-nav > li > a.notification-link {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 26px 19px;
                 }
 
-            .jobnest-navbar .navbar-collapse {
-                border-color: #39365e;
+        .notification-link svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: 0.3s;
+        }
+
+        .notification-link:hover svg {
+            transform: scale(1.12);
+        }
+
+        .jobnest-navbar .navbar-toggle {
+            margin-top: 20px;
+            border-color: #7660db !important;
+        }
+
+            .jobnest-navbar .navbar-toggle:hover,
+            .jobnest-navbar .navbar-toggle:focus {
+                background-color: #30275e !important;
             }
+
+        .jobnest-navbar .navbar-collapse {
+            border-color: #39365e;
+        }
 
         /* PAGE CONTENT */
         .body-content {
@@ -159,6 +182,7 @@
         }
 
         @@media (max-width: 767px) {
+
             .jobnest-navbar .navbar-nav > li > a {
                 padding: 12px 15px;
             }
@@ -166,6 +190,11 @@
                 .jobnest-navbar .navbar-nav > li > a.register-btn {
                     display: inline-block;
                     margin: 8px 15px;
+                }
+
+                .jobnest-navbar .navbar-nav > li > a.notification-link {
+                    justify-content: flex-start;
+                    padding: 12px 15px;
                 }
 
             .footer-content {
@@ -178,6 +207,7 @@
             }
         }
     </style>
+
 </head>
 
 <body>
@@ -200,26 +230,58 @@
 
             <div class="navbar-collapse collapse">
 
+
                 <ul class="nav navbar-nav">
-                    <li>
-                        @Html.ActionLink("Browse Jobs", "jobview_pageload", "JobView")
-                    </li>
+                    @if (Session["role"] == null ||
+                         Session["role"].ToString() != "company")
+                    {
+            <li>
+                @Html.ActionLink("Browse Jobs", "jobview_pageload", "JobView")
+            </li>}
                 </ul>
 
+
                 <ul class="nav navbar-nav navbar-right">
+
                     @if (Session["uid"] == null)
                     {
-        <li>
-            @Html.ActionLink("Login", "Login_Pageload", "Login")
-        </li>
-                        <li>
-                            @Html.ActionLink("Register", "Index", "Registration", null, new { @class = "register-btn" })
-                        </li> }
-                                    else
-                                    {
-                        <li>
-                            @Html.ActionLink("Logout", "Logout", "Login")
-                        </li>}
+            <li>
+                @Html.ActionLink("Login", "Login_Pageload", "Login")
+            </li>
+
+                            <li>
+                                @Html.ActionLink("Register", "Index", "Registration", null, new { @class = "register-btn" })
+                            </li>
+ }
+                        else
+                        {
+                            if (Session["role"] != null &&
+                                Session["role"].ToString() == "candidate")
+                            {
+            <li>
+                <a href="@Url.Action("Notifications", "Home")"
+                   class="notification-link"
+                   title="Notifications"
+                   aria-label="Notifications">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 24 24">
+
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+
+                        <path d="M10 21h4" />
+
+                    </svg>
+
+                </a>
+            </li>
+ }
+
+            <li>
+                @Html.ActionLink("Logout", "Logout", "Login")
+            </li>
+}
+
                 </ul>
 
             </div>

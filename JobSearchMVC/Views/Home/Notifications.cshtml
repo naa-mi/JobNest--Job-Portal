@@ -1,0 +1,155 @@
+﻿@model IEnumerable<JobSearchMVC.Models.CandidateNotification>
+
+@{
+ViewBag.Title = "Notifications";
+Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .notification-page {
+        min-height: 85vh;
+        background: #f5f6fc;
+        padding: 50px 30px;
+    }
+
+    .notification-container {
+        max-width: 850px;
+        margin: auto;
+        background: white;
+        padding: 35px;
+        border-radius: 14px;
+        box-shadow: 0 4px 20px rgba(23, 21, 54, 0.06);
+    }
+
+        .notification-container h2 {
+            color: #171536;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+    .notification-card {
+        padding: 20px;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+        .notification-card h4 {
+            color: #171536;
+            margin: 0 0 8px;
+        }
+
+        .notification-card p {
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .notification-card small {
+            color: #888;
+        }
+
+    .status {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .approved {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .rejected {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    .notification-icon {
+        font-size: 25px;
+    }
+
+    .empty-message {
+        text-align: center;
+        color: #777;
+        padding: 35px;
+    }
+</style>
+
+<div class="notification-page">     <div class="notification-container">
+
+    <h2>Notifications</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            <div class="notification-card">
+
+                <div class="notification-icon">
+                    @if (item.appstatus == "Pending")
+                    {
+                        <span>🕒</span>
+                    }
+                    else if (item.appstatus == "Approved")
+                    {
+                        <span>✅</span>
+                    }
+                    else
+                    {
+                        <span>❌</span>
+                    }
+                </div>
+
+                <div>
+                    <h4>@item.title</h4>
+
+                    <p>@item.message</p>
+
+                    @if (item.appstatus == "Pending")
+                    {
+                        <span class="status pending">Pending</span>
+                    }
+                    else if (item.appstatus == "Approved")
+                    {
+                        <span class="status approved">Approved</span>
+                    }
+                    else
+                    {
+                        <span class="status rejected">Rejected</span>
+                    }
+
+                    <br />
+
+                    <small>
+                        Applied on:
+                        @(item.applieddate.HasValue
+                            ? item.applieddate.Value.ToString("dd MMM yyyy")
+                            : "Date unavailable")
+                    </small>
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="empty-message">
+            <h3>No notifications yet</h3>
+            <p>Your application updates will appear here.</p>
+        </div>
+    }
+
+</div>
+
+</div>

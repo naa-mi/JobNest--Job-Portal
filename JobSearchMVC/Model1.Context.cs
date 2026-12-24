@@ -317,5 +317,23 @@ namespace JobSearchMVC
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<string>("sp_logtype", usernameParameter, passwordParameter);
         }
+    
+        public virtual ObjectResult<sp_company_applications_Result> sp_company_applications(Nullable<int> cid)
+        {
+            var cidParameter = cid.HasValue ?
+                new ObjectParameter("cid", cid) :
+                new ObjectParameter("cid", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_company_applications_Result>("sp_company_applications", cidParameter);
+        }
+    
+        public virtual ObjectResult<sp_company_jobs_Result> sp_company_jobs(Nullable<int> cid)
+        {
+            var cidParameter = cid.HasValue ?
+                new ObjectParameter("cid", cid) :
+                new ObjectParameter("cid", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_company_jobs_Result>("sp_company_jobs", cidParameter);
+        }
     }
 }

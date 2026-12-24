@@ -104,6 +104,12 @@
           <Parameter Name="lastdate" Type="datetime" Mode="In" />
         </Function>
         <Function Name="maxidlogin" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_company_applications" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="cid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_company_jobs" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="cid" Type="int" Mode="In" />
+        </Function>
         <Function Name="sp_countid" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="username" Type="varchar" Mode="In" />
           <Parameter Name="password" Type="varchar" Mode="In" />
@@ -212,7 +218,7 @@
           </FunctionImport>
           <FunctionImport Name="sp_displayjobs" ReturnType="Collection(JobSearchMVCModel.sp_displayjobs_Result)" />
           <FunctionImport Name="sp_jobsearches">
-            <Parameter Name="QRY" Mode="In" Type="String" />
+          <Parameter Name="QRY" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="sp_logid" ReturnType="Collection(Int32)">
             <Parameter Name="una" Mode="In" Type="String" />
@@ -221,6 +227,12 @@
           <FunctionImport Name="sp_logtype" ReturnType="Collection(String)">
             <Parameter Name="username" Mode="In" Type="String" />
             <Parameter Name="password" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_company_applications" ReturnType="Collection(JobSearchMVCModel.sp_company_applications_Result)">
+          <Parameter Name="cid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_company_jobs" ReturnType="Collection(JobSearchMVCModel.sp_company_jobs_Result)">
+            <Parameter Name="cid" Mode="In" Type="Int32" />
           </FunctionImport>
         </EntityContainer>
         <EntityType Name="application">
@@ -299,6 +311,33 @@
           <Property Type="String" Name="experience" Nullable="true" MaxLength="500" />
           <Property Type="String" Name="skills" Nullable="true" MaxLength="500" />
           <Property Type="String" Name="requirements" Nullable="true" MaxLength="500" />
+        </ComplexType>
+        <ComplexType Name="sp_company_applications_Result">
+          <Property Type="Int32" Name="aid" Nullable="false" />
+          <Property Type="Int32" Name="can_id" Nullable="true" />
+          <Property Type="Int32" Name="jid" Nullable="true" />
+          <Property Type="DateTime" Name="applieddate" Nullable="true" Precision="23" />
+          <Property Type="String" Name="resume" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="appstatus" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="email" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="phone" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="qualification" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="experience" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="skills" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="title" Nullable="true" MaxLength="100" />
+        </ComplexType>
+        <ComplexType Name="sp_company_jobs_Result">
+          <Property Type="Int32" Name="jid" Nullable="false" />
+          <Property Type="Int32" Name="cid" Nullable="true" />
+          <Property Type="String" Name="title" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="description" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="salary" Nullable="true" />
+          <Property Type="String" Name="experience" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="skills" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="requirements" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="location" Nullable="true" MaxLength="500" />
+          <Property Type="DateTime" Name="lastdate" Nullable="true" Precision="23" />
         </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
@@ -402,6 +441,41 @@
           <FunctionImportMapping FunctionImportName="sp_jobsearches" FunctionName="JobSearchMVCModel.Store.sp_jobsearches" />
           <FunctionImportMapping FunctionImportName="sp_logid" FunctionName="JobSearchMVCModel.Store.sp_logid" />
           <FunctionImportMapping FunctionImportName="sp_logtype" FunctionName="JobSearchMVCModel.Store.sp_logtype" />
+          <FunctionImportMapping FunctionImportName="sp_company_applications" FunctionName="JobSearchMVCModel.Store.sp_company_applications">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="JobSearchMVCModel.sp_company_applications_Result">
+                <ScalarProperty Name="aid" ColumnName="aid" />
+                <ScalarProperty Name="can_id" ColumnName="can_id" />
+                <ScalarProperty Name="jid" ColumnName="jid" />
+                <ScalarProperty Name="applieddate" ColumnName="applieddate" />
+                <ScalarProperty Name="resume" ColumnName="resume" />
+                <ScalarProperty Name="appstatus" ColumnName="appstatus" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="qualification" ColumnName="qualification" />
+                <ScalarProperty Name="experience" ColumnName="experience" />
+                <ScalarProperty Name="skills" ColumnName="skills" />
+                <ScalarProperty Name="title" ColumnName="title" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_company_jobs" FunctionName="JobSearchMVCModel.Store.sp_company_jobs">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="JobSearchMVCModel.sp_company_jobs_Result">
+                <ScalarProperty Name="jid" ColumnName="jid" />
+                <ScalarProperty Name="cid" ColumnName="cid" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="salary" ColumnName="salary" />
+                <ScalarProperty Name="experience" ColumnName="experience" />
+                <ScalarProperty Name="skills" ColumnName="skills" />
+                <ScalarProperty Name="requirements" ColumnName="requirements" />
+                <ScalarProperty Name="location" ColumnName="location" />
+                <ScalarProperty Name="lastdate" ColumnName="lastdate" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
